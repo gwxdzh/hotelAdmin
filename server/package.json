@@ -1,0 +1,39 @@
+{
+    "name": "hotel-management-server",
+    "version": "1.0.0",
+    "description": "酒店管理系统服务端",
+    "main": "index.js",
+    "scripts": {
+        "start": "cross-env NODE_ENV=production node index.js",
+        "dev": "cross-env NODE_ENV=development nodemon index.js",
+        "dev:win": "set NODE_ENV=development&&nodemon index.js",
+        "seed": "cross-env NODE_ENV=development node utils/seeder.js && node utils/update-admin-password.js",
+        "seed:win": "set NODE_ENV=development&&node utils/seeder.js && node utils/update-admin-password.js",
+        "seed:prod": "cross-env NODE_ENV=production node utils/seeder.js && node utils/update-admin-password.js",
+        "db:check": "node utils/db-check.js",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [
+        "hotel",
+        "management",
+        "server"
+    ],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "bcryptjs": "^2.4.3",
+        "cors": "^2.8.5",
+        "dotenv": "^16.3.1",
+        "express": "^4.18.2",
+        "express-validator": "^7.0.1",
+        "jsonwebtoken": "^9.0.1",
+        "moment": "^2.29.4",
+        "mongoose": "^7.5.0",
+        "morgan": "^1.10.0",
+        "multer": "^1.4.5-lts.1"
+    },
+    "devDependencies": {
+        "cross-env": "^7.0.3",
+        "nodemon": "^3.0.1"
+    }
+}
